@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан «Берёзка» — Русская кухня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 46, 46, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #f5e6c8 0%, #e8d4a8 100%);
+            min-height: 100vh;
+            color: #3d2817;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            background: linear-gradient(to right, #6b1e1e, #8b2e2e, #a84040, #8b2e2e, #6b1e1e);
+            color: #f5e6c8;
+            text-align: center;
+            padding: 50px 20px 40px;
+            border-bottom: 5px double #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            letter-spacing: 20px;
+            font-size: 0.9em;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            letter-spacing: 5px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        header .subtitle {
+            font-style: italic;
+            font-size: 1.3em;
+            color: #f5e6c8;
+            letter-spacing: 2px;
+        }
+
+        header .established {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-style: italic;
+            color: #5a3e2b;
+        }
+
+        .hero .ornament {
+            color: #8b2e2e;
+            font-size: 1.5em;
+            margin: 15px 0;
+            letter-spacing: 10px;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to bottom, #d4af37, #b8941f);
+            color: #3d2817;
+            border: 3px solid #8b2e2e;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            background: linear-gradient(to bottom, #e6c547, #c9a52f);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(to bottom, #8b2e2e, #6b1e1e);
+            color: #f5e6c8;
+            border-color: #d4af37;
+        }
+
+        /* ===== КОНТЕНТ ===== */
+        .content {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 30px 40px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            border: 2px solid #d4af37;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #8b2e2e;
+            font-size: 2.3em;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
+        }
+
+        /* ===== МЕНЮ ===== */
+        .menu-item {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, #fff8e7, #f5e6c8);
+            margin: 18px 0;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 6px solid #8b2e2e;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(139, 46, 46, 0.2);
+        }
+
+        .menu-item .emoji {
+            font-size: 3.5em;
+            margin-right: 25px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .menu-item .info {
+            flex: 1;
+        }
+
+        .menu-item .info h3 {
+            color: #8b2e2e;
+            font-size: 1.6em;
+            margin-bottom: 6px;
+        }
+
+        .menu-item .info p {
+            color: #5a3e2b;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .menu-item .price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #8b2e2e;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        /* ===== ИСТОРИЯ ===== */
+        .history-text {
+            font-size: 1.15em;
+            line-height: 1.9;
+            text-align: justify;
+            color: #3d2817;
+        }
+
+        .history-text p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .fire-icon {
+            font-size: 4em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(to bottom, #fff8e7, #f5e6c8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+
+        .timeline-item .year {
+            font-size: 1.8em;
+            color: #8b2e2e;
+            font-weight: bold;
+        }
+
+        .timeline-item .event {
+            font-size: 3em;
+            margin: 10px 0;
+        }
+
+        .timeline-item .desc {
+            font-style: italic;
+            color: #5a3e2b;
+        }
+
+        /* ===== КОНТАКТЫ (визитка) ===== */
+        .contacts {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 35px;
+            background: linear-gradient(to right, #8b2e2e, #a84040, #8b2e2e);
+            color: #f5e6c8;
+            border-radius: 15px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .contacts h2 {
+            color: #f5e6c8;
+            border-bottom-color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 15px;
+        }
+
+        .contact-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .contact-item h4 {
+            color: #d4af37;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .contact-item p {
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #3d2817;
+            color: #d4af37;
+            border-top: 3px solid #d4af37;
+            letter-spacing: 1px;
+        }
+
+        footer .signature {
+            font-style: italic;
+            margin-top: 8px;
+            color: #f5e6c8;
+            font-size: 0.9em;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2em; letter-spacing: 2px; }
+            .section { padding: 25px; }
+            .menu-item { flex-direction: column; text-align: center; }
+            .menu-item .emoji { margin: 0 0 15px 0; }
+            .menu-item .price { margin: 10px 0 0 0; }
+            .nav-btn { padding: 15px 30px; font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <h1>🌾 БЕРЁЗКА 🌾</h1>
+        <div class="subtitle">Ресторан настоящей русской кухни</div>
+        <div class="established">— С ЛЮБОВЬЮ К ТРАДИЦИЯМ —</div>
+    </header>
+
+    <!-- ПРИВЕТСТВИЕ -->
+    <div class="hero">
+        <div class="ornament">❦ ❦ ❦</div>
+        <p>
+            Милости просим, дорогой гость! В стенах нашего ресторана вас ждут 
+            ароматные блюда по старинным рецептам, душевная атмосфера и тепло 
+            русской печи. Мы храним традиции и делимся ими с вами.
+        </p>
+        <div class="ornament">❦ ❦ ❦</div>
+    </div>
+
+    <!-- КНОПКИ -->
+    <div class="nav-buttons">
+        <button class="nav-btn active" onclick="showSection('menu', this)">🍲 Меню</button>
+        <button class="nav-btn" onclick="showSection('history', this)">📜 История</button>
+    </div>
+
+    <!-- КОНТЕНТ -->
+    <div class="content">
+        
+        <!-- МЕНЮ -->
+        <div id="menu" class="section active">
+            <h2>Наше Меню</h2>
+
+            <div class="menu-item">
+                <div class="emoji">🥟</div>
+                <div class="info">
+                    <h3>Тварожок</h3>
+                    <p>Нежнейший домашний творожок со сметаной и липовым мёдом — рецепт от бабушки</p>
+                </div>
+                <div class="price">290 ₽</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="emoji">🥗</div>
+                <div class="info">
+                    <h3>Салатик</h3>
+                    <p>Свежий овощной салатик с укропчиком и ароматным подсолнечным маслом</p>
+                </div>
+                <div class="price">350 ₽</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="emoji">🍖</div>
+                <div class="info">
+                    <h3>Бурмалдатик</h3>
+                    <p>Фирменное мясное блюдо с секретными специями, томлёное в русской печи</p>
+                </div>
+                <div class="price">690 ₽</div>
+            </div>
+
+            <div class="menu-item">
+                <div class="emoji">🍲</div>
+                <div class="info">
+                    <h3>Чекушонок</h3>
+                    <p>Наваристая похлёбка по старинному рецепту — согреет в любой мороз</p>
+                </div>
+                <div class="price">450 ₽</div>
+            </div>
+        </div>
+
+        <!-- ИСТОРИЯ -->
+        <div id="history" class="section">
+            <h2>История ресторана</h2>
+            <div class="fire-icon">🔥🏚️🔥</div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">День 1</div>
+                    <div class="event">🎉</div>
+                    <div class="desc">Торжественное открытие</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">Вечер</div>
+                    <div class="event">🔥</div>
+                    <div class="desc">Страшный пожар</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">Сегодня</div>
+                    <div class="event">🏛️</div>
+                    <div class="desc">Возрождённая «Берёзка»</div>
+                </div>
+            </div>
+
+            <div class="history-text">
+                <p>
+                    История нашего ресторана «Берёзка» полна драматических событий и настоящих 
+                    чудес. Когда-то давно, в день торжественного открытия, когда первые гости 
+                    уже собирались отведать блюда русской кухни, произошло невероятное — 
+                    <strong>ресторан вспыхнул как свечка!</strong>
+                </p>
+                <p>
+                    Казалось бы, это конец. Но хозяин не сдался. Собрав всю волю в кулак, он 
+                    принялся за восстановление. Местные мастера, крестьяне и просто добрые люди 
+                    помогали кто чем мог — кто бревном, кто глиной, кто добрым словом.
+                </p>
+                <p>
+                    И вот, спустя некоторое время, «Берёзка» <strong>возродилась из пепла</strong>, 
+                    стала ещё краше и уютнее, чем была раньше! Теперь здесь пахнет свежей выпечкой, 
+                    звучат русские песни и варится самый вкусный чекушонок во всей округе.
+                </p>
+                <p style="text-align: center; font-style: italic; color: #8b2e2e; font-size: 1.3em; text-indent: 0;">
+                    🌟 Добро пожаловать в нашу возрождённую сказку! 🌟
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ (визитка) -->
+    <div class="contacts">
+        <h2>📍 Наши Контакты</h2>
+        <div class="contacts-grid">
+            <div class="contact-item">
+                <div class="icon">🏠</div>
+                <h4>АДРЕС</h4>
+                <p>ул. Берёзовая, д. 7<br>г. Москва</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">📞</div>
+                <h4>ТЕЛЕФОН</h4>
+                <p>+7 (495) 123-45-67<br>Бронь столика</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">🕐</div>
+                <h4>ЧАСЫ РАБОТЫ</h4>
+                <p>Пн–Чт: 12:00 – 23:00<br>Пт–Вс: 12:00 – 01:00</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon">📧</div>
+                <h4>ПОЧТА</h4>
+                <p>hello@berezka.ru<br>Для заказов и событий</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <p>© 2026 Ресторан «Берёзка» — Вкус настоящей Руси 🇷🇺</p>
+        <p class="signature">«Где хлеб да соль — там и дом родной»</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+            
+            // Плавная прокрутка к контенту
+            document.querySelector('.content').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+    </script>
+
+</body>
+</html>
